@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'sdfsdf',
+  darkMode: 'none',
   content: [
-    './resources/ts/editor/**/*.{ts,vue,js}'
+    './resources/assets/editor/**/*.{ts,vue,js}'
   ],
   theme: {
     extend: {},
