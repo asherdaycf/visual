@@ -7,22 +7,11 @@
   const model = defineModel<number | null>();
   const props = defineProps<{ label: string; }>();
   const opened = ref(false);
-  const search = ref('');
 
-  const { } = store.fetchCategories();
-
-  const selectedCategory = computed<Category>(() => store.categories.find(c => c.id === model.value));
-  const categories = computed(() => {
-    if (!search.value) {
-      return store.categories
-    }
-
-    return store.searchCategories(search.value);
-  })
-
-  watch(opened, function (value) {
-    if (value === false) {
-      search.value = '';
+  const selectedCategory = computed<Category | null>({
+    get: () => model.value ? store.categories.find(c => c.id === model.value) : null,
+    set: (category: Category | null) => {
+      model.value = category ? category.id : null;
     }
   });
 </script>
@@ -69,9 +58,7 @@
         </Popover.Arrow>
 
         <CategoryListbox
-          :categories="categories"
           v-model="model"
-          v-model:search="search"
           @update:model-value="opened = false"
         />
       </Popover.Content>
