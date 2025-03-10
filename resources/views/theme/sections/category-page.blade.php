@@ -1,8 +1,7 @@
 <div x-data="CategoryPage">
   <div class="bg-surface-alt relative py-8">
     @if ($category->banner_url)
-      <img src="{{ $category->banner_url }}" alt="{{ $category->name }}"
-        class="absolute inset-0 h-full w-full object-cover object-center">
+      <img src="{{ $category->banner_url }}" alt="{{ $category->name }}" class="absolute inset-0 h-full w-full object-cover object-center">
     @endif
     <div class="absolute inset-0 bg-black/50"></div>
     <div class="relative mx-auto max-w-7xl px-4 text-neutral-200 sm:px-6 lg:px-8">
@@ -36,17 +35,16 @@
         <x-shop::products.toolbar :availableSortOptions="$this->availableSortOptions" :availablePaginationLimits="$this->availablePaginationLimits" />
 
         <!-- Products grid view -->
-        <div x-show="displayMode === 'grid'"
-          class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div x-show="displayMode === 'grid'" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           @foreach ($products as $product)
-            <x-shop::product-card :product="$product" x-model="displayMode" />
+            <x-shop::product-card :key="$product->id" :product="$product" x-model="displayMode" />
           @endforeach
         </div>
 
         <!-- Products list view -->
         <div x-show="displayMode === 'list'" class="grid grid-cols-1 gap-6">
           @foreach ($products as $product)
-            <x-shop::product-card :product="$product" x-model="displayMode" />
+            <x-shop::product-card :key="$product->id" :product="$product" x-model="displayMode" />
           @endforeach
         </div>
 
