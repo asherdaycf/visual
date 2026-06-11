@@ -67,7 +67,7 @@ Please see [CONTRIBUTING](CONTRIBUTING.md) to get started.
 
 ## Credits
 
-- [Eldo Magan](https://github.com/eldomagan)
+- [Eldo Magan](https://github.com/kaizen108)
 - [All Contributors](../../contributors)
 
 ## License
